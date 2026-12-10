@@ -608,13 +608,13 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon-CHDvK6Rk.svg">
   <!-- Eigene Dialoge (alert, confirmModal, promptModal). Als Modul eingebunden, damit
      der Bau es mitnimmt; es laeuft trotzdem vor dem Hauptskript, weil es davor steht. -->
-  <script type="module" crossorigin src="/assets/vierzehnEins-iaXU3qV3.js"></script>
+  <script type="module" crossorigin src="/assets/vierzehnEins-B-z17V4U.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/start-hinweis-C-ZKrFAb.js">
   <link rel="modulepreload" crossorigin href="/assets/endplaetze-dAdx1VAU.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-B9ryaVs0.js">
   <link rel="modulepreload" crossorigin href="/assets/wake-lock-D3T6d2lI.js">
-  <link rel="modulepreload" crossorigin href="/assets/board-regeln-DwSMeXSJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/board-regeln-DfxmHTlu.js">
   <link rel="modulepreload" crossorigin href="/assets/share-protocol-ciOdaQM6.js">
 </head>
 
@@ -897,7 +897,7 @@
       <ul>
         <li><b>Run</b> – Punkte der <b>laufenden</b> Aufnahme. Läuft weiter, solange der Spieler am Tisch ist – auch über einen Neuaufbau hinweg – und springt beim Aufnahmewechsel zurück auf 0.</li>
         <li><b>HS</b> – <b>Höchstserie</b>: das beste Ergebnis einer <b>einzelnen</b> Aufnahme im laufenden Match. Foulpunkte derselben Aufnahme werden vorher abgezogen – 10 Bälle und danach ein Foul zählen als <b>9</b>. Im <b>📋 Protokoll</b> ist die HS gelb markiert.</li>
-        <li><b>Aufn.</b> – Zahl der <b>beendeten</b> Aufnahmen. Die laufende zählt erst mit, wenn sie durch <b>Verschossen</b>, <b>Foul</b> oder <b>Sicherheit</b> endet. Der Neuanstoß nach dem dritten Foul oder einem wiederholten Eröffnungsstoß zählt nicht als neue Aufnahme. Am Aufnahmen-Limit bekommen beide Spieler gleich viele Aufnahmen.</li>
+        <li><b>Aufn.</b> – Zahl der <b>beendeten</b> Aufnahmen. Die laufende zählt erst mit, wenn sie durch <b>Verschossen</b>, <b>Foul</b> oder <b>Sicherheit</b> endet. Beim Spieler am Tisch steht sie in Klammern dahinter, z. B. <b>16 (▶ 17)</b>: 16 beendet, die 17. läuft. Der Neuanstoß nach dem dritten Foul oder einem wiederholten Eröffnungsstoß zählt nicht als neue Aufnahme. Am Aufnahmen-Limit bekommen beide Spieler gleich viele Aufnahmen.</li>
         <li><b>Aufnahmen-Limit</b> – Haben beide Spieler ihre Aufnahmen bis zum Limit gespielt, endet das Spiel; es gewinnt, wer mehr Punkte hat. <b>Bei Gleichstand gibt es kein Unentschieden</b> (BLVN-STO Pool 1.3.14): Das Board verlängert um <b>5 Aufnahmen</b> und zeigt das neue Limit oben an – so oft, bis einer das Ziel erreicht oder nach der Verlängerung vorne liegt.</li>
         <li><b>Ø</b> – <b>Punkte ÷ beendete Aufnahmen</b>, auf zwei Nachkommastellen gerundet (wie in der 14.1-Statistik von CueDesk). Die Punkte wachsen mit jeder Kugel, die Aufnahmen springen erst beim Wechsel – der Ø <b>steigt</b> deshalb während einer Serie und <b>fällt</b> beim Aufnahmewechsel wieder. Solange noch keine Aufnahme beendet ist, zeigt er einfach die bisherigen Punkte; durch Fouls kann er negativ werden.</li>
         <li><b>Zielpunkte</b> – Mit dem Ball, der das Ziel erreicht, ist das Spiel aus. Werden mehr Kugeln angetippt als bis dahin nötig, zählt das Board nur bis zum Ziel – bei Ziel 100 und 99 Punkten also genau <b>einen</b> Ball, auch wenn die 8 angetippt wurde. So bleibt auch der Ø richtig.</li>
