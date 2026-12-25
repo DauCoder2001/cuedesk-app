@@ -85,7 +85,9 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 .feld { flex: 1 1 0; min-width: 0; text-align: center; font-weight: bold; border-radius: 1.5vmin; padding: .4vmin 1.5vmin 2vmin; color: red; }
 .feld.aktiv { background: rgba(0, 255, 0, .30); }
 #feld1 { color: blue; }
-.spname { font-size: 8vmin; height: 9.6vmin; line-height: 9.6vmin; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.namenszeile { display: flex; justify-content: center; align-items: center; gap: 1.5vmin; }
+.stift { flex: none; font-size: 2.5vmin; padding: .7vmin 1.6vmin; background: #f0f0f0; border: 1px solid #999; border-radius: .8vmin; }
+.spname { min-width: 0; font-size: 8vmin; height: 9.6vmin; line-height: 9.6vmin; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .info { font-size: 2.4vmin; line-height: 1.35; min-height: 3.3vmin; color: #333; }
 .punkte { font-size: 17vmin; line-height: .9; font-variant-numeric: tabular-nums; }
 .zweit .spname { font-size: 10vmin; height: 12vmin; line-height: 12vmin; }
@@ -203,7 +205,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 #help-body ul { margin: 4px 0; padding-left: 20px; }
 #help-body li { margin: 3px 0; }
 </style>
-  <script type="module" crossorigin src="/assets/training-DAjIXYA8.js"></script>
+  <script type="module" crossorigin src="/assets/training-BQbYCrM-.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/fullscreen-BpVoAGFq.js">
   <link rel="modulepreload" crossorigin href="/assets/endplaetze-uyT1TDFg.js">
@@ -293,7 +295,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
       <button class="gross" id="gegner-verein" type="button">Vereinsspieler</button>
       <button class="gross grau" id="gegner-gast" type="button">Gast</button>
     </div>
-    <p class="klein">Vereinsspieler: Dein Gegner meldet sich mit seiner eigenen Trainings-PIN an und bekommt sein Ergebnis gespeichert. Gast: Bei ihm wird nichts gespeichert, auch kein Name.</p>
+    <p class="klein">Vereinsspieler: Dein Gegner meldet sich mit seiner eigenen Trainings-PIN an und bekommt sein Ergebnis gespeichert. Gast: Bei ihm wird nichts gespeichert. Einen Namen kannst du mit ✏️ eintragen, er bleibt nur auf dem Tablet.</p>
     <button class="neben" id="gegner-zurueck" type="button">Zurück</button>
   </div>
 
@@ -311,7 +313,10 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
     <div id="stufen"></div>
     <div id="spieler">
       <div class="feld" id="feld0">
-        <div class="spname" id="name0"></div>
+        <div class="namenszeile">
+          <div class="spname" id="name0"></div>
+          <button class="stift" id="stift0" type="button" title="Namen des Gastes eintragen, er bleibt nur auf dem Tablet" aria-label="Namen des Gastes eintragen">✏️</button>
+        </div>
         <div class="info" id="info0"></div>
         <div class="punkte" id="punkte0"></div>
         <table id="bogen" aria-label="Wertungsbogen Bowlliard">
@@ -323,7 +328,10 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
       </div>
       <div id="gegen" aria-hidden="true">:</div>
       <div class="feld" id="feld1">
-        <div class="spname" id="name1"></div>
+        <div class="namenszeile">
+          <div class="spname" id="name1"></div>
+          <button class="stift" id="stift1" type="button" title="Namen des Gastes eintragen, er bleibt nur auf dem Tablet" aria-label="Namen des Gastes eintragen">✏️</button>
+        </div>
         <div class="info" id="info1"></div>
         <div class="punkte" id="punkte1"></div>
       </div>
@@ -355,7 +363,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
         <li><b>Vereinsspieler</b> – Namen antippen und die eigene <b>Trainings-PIN</b> eingeben. Das Ergebnis steht danach in CueDesk unter <b>Trainingsspiele</b>.</li>
         <li><b>Noch keine PIN?</b> In CueDesk unter <b>Mein Konto</b> bei <b>Trainings-PIN</b> festlegen. Bis dahin als <b>Gast</b> spielen.</li>
         <li>Nach 5 falschen Versuchen ist die PIN 15 Minuten gesperrt.</li>
-        <li><b>Gast</b> – Das Spiel läuft genauso, gespeichert wird nichts.</li>
+        <li><b>Gast</b> – Das Spiel läuft genauso, gespeichert wird nichts. Mit <b>✏️</b> neben dem Namen trägst du im Spiel einen Namen ein. Er bleibt nur auf dem Tablet, bis zum <b>Beenden</b> oder <b>Abmelden</b>.</li>
         <li><b>Abmelden</b> nicht vergessen. Nach 30 Minuten ohne Eingabe meldet das Tablet von selbst ab.</li>
       </ul>
       <h3>Bowlliard: So wird gespielt</h3>
