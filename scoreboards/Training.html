@@ -74,20 +74,25 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 #spiele button small { font-size: 2.6vmin; font-weight: normal; }
 #spiele button:disabled { background: #8a8a8a; opacity: .6; }
 
-/* Bowlliard */
-#bogen { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; text-align: center; }
-#bogen th { font-size: 2.4vmin; color: #555; padding: .6vmin 0; background: #eee; border: 1px solid #999; }
-#bogen td { border: 1px solid #999; padding: .8vmin 0; }
+/* Wertungsbogen: Bowlliard (#bogen), Equal Offense und X-Ball (#zeile) */
+#stufen { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1vmin; font-size: 2.6vmin; }
+#stufen button { font-size: 2.8vmin; font-weight: bold; padding: 1.1vmin 1.8vmin; background: #fff; border: 1px solid #999; }
+#stufen button[aria-pressed=true] { background: #534ab7; color: #fff; }
+#bogen, #zeile { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; text-align: center; }
+#bogen th, #zeile th { font-size: 2.4vmin; color: #555; padding: .6vmin 0; background: #eee; border: 1px solid #999; }
+#bogen td, #zeile td { border: 1px solid #999; padding: .8vmin 0; }
 #bogen .wuerfe td { font-size: 3.8vmin; font-weight: bold; height: 6.5vmin; white-space: nowrap; }
 #bogen .summen td { font-size: 3.8vmin; height: 6.5vmin; }
-#bogen .dran { background: #e8e5fb; }
+#zeile td { font-size: 3.8vmin; font-weight: bold; height: 7vmin; }
+#bogen .dran, #zeile .dran { background: #e8e5fb; }
 #ansage { font-size: 3.6vmin; font-weight: bold; text-align: center; }
-#tasten { width: 100%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5vmin; }
+#tasten { width: 100%; display: grid; grid-template-columns: repeat(var(--spalten, 6), 1fr); gap: 1.5vmin; }
 #tasten button { font-size: 5.5vmin; font-weight: bold; height: 13vmin; background: #fff; border: 1px solid #999; }
+#tasten.viele button { font-size: 4vmin; height: 8.5vmin; }
 #tasten button.alles { background: #534ab7; color: #fff; }
 #tasten button small { display: block; font-size: 2.4vmin; }
 /* Legende am unteren Rand, mit Abstand zu den Knoepfen */
-#s-bowlliard { min-height: 100%; }
+#s-spiel { min-height: 100%; }
 #legende { font-size: 2.4vmin; color: #444; text-align: center; margin: auto 0 0; padding-top: 3vmin; }
 #legende span { display: inline-block; margin: 0 1.2vmin; }
 #ergebnis { display: flex; flex-direction: column; align-items: center; gap: 2vmin; }
@@ -103,13 +108,13 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 #help-body ul { margin: 4px 0; padding-left: 20px; }
 #help-body li { margin: 3px 0; }
 </style>
-  <script type="module" crossorigin src="/assets/training-CZyaSUtv.js"></script>
+  <script type="module" crossorigin src="/assets/training-eR0C9qvw.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/fullscreen-BpVoAGFq.js">
   <link rel="modulepreload" crossorigin href="/assets/endplaetze-uyT1TDFg.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-DmwNwf8f.js">
-  <link rel="modulepreload" crossorigin href="/assets/wake-lock-CnNicGsM.js">
-  <link rel="modulepreload" crossorigin href="/assets/training-regeln-BR1y9WcK.js">
+  <link rel="modulepreload" crossorigin href="/assets/wake-lock-DmfpaKPu.js">
+  <link rel="modulepreload" crossorigin href="/assets/training-regeln-CuPvLXCA.js">
 </head>
 <body>
 
@@ -167,21 +172,25 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
   <div class="schirm" id="s-wahl" hidden>
     <h1>Trainingsspiel wählen</h1>
     <div id="spiele">
-      <button id="spiel-bowlliard" type="button"><span>Bowlliard</span><small>10 Frames, höchstens 300 Punkte</small></button>
-      <button type="button" disabled><span>Equal Offense</span><small>folgt</small></button>
+      <button id="spiel-bowlliard" type="button"><span>Bowlliard</span><small></small></button>
+      <button id="spiel-equal_offense" type="button"><span>Equal Offense</span><small></small></button>
+      <button id="spiel-x_ball" type="button"><span>Progressive X-Ball</span><small></small></button>
       <button type="button" disabled><span>One Pocket</span><small>folgt</small></button>
-      <button type="button" disabled><span>Progressive X-Ball</span><small>folgt</small></button>
       <button type="button" disabled><span>Rotation</span><small>folgt</small></button>
     </div>
+    <p class="klein" id="stand-fehlt" role="status" hidden>Dein bisheriger Stand ließ sich nicht laden. Stufe und Kugelzahl kannst du vor dem Start selbst wählen.</p>
   </div>
 
-  <div class="schirm" id="s-bowlliard" hidden>
+  <div class="schirm" id="s-spiel" hidden>
+    <div id="stufen"></div>
     <table id="bogen" aria-label="Wertungsbogen Bowlliard">
       <colgroup id="b-spalten"></colgroup>
       <thead><tr id="b-kopf"></tr></thead>
       <tbody><tr class="wuerfe" id="b-wuerfe"></tr><tr class="summen" id="b-summen"></tr></tbody>
     </table>
+    <table id="zeile"><thead><tr id="z-kopf"></tr></thead><tbody><tr id="z-werte"></tr></tbody></table>
     <div id="ansage" aria-live="polite"></div>
+    <p class="klein" id="regel"></p>
     <div id="tasten"></div>
     <div id="ergebnis" hidden>
       <strong id="punktzahl"></strong>
@@ -195,10 +204,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
       <button class="neben" id="undo" type="button">↩️ Rückgängig</button>
       <button class="neben" id="zur-wahl" type="button">Spielauswahl</button>
     </div>
-    <p id="legende">
-      <span><b>X</b> = Strike</span><span><b>/</b> = Spare</span><span><b>-</b> = Fehler</span>
-      <span>Das perfekte Spiel: 12 Strikes in Folge = 300 Punkte</span>
-    </p>
+    <p id="legende"></p>
   </div>
 </main>
 
@@ -227,12 +233,28 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
         <li><b>10. Frame</b> – nach einem Strike gibt es zwei Zusatz-Aufnahmen, nach einem Spare eine.</li>
         <li>Die Summe unter einem Frame erscheint erst, wenn der Bonus feststeht.</li>
       </ul>
+      <h3>Equal Offense</h3>
+      <ul>
+        <li>15 Kugeln, der Anstoß zählt nicht, gefallene Kugeln kommen zurück auf den Tisch. Danach Ball in Hand auf dem ganzen Tisch und mit Ansage. Jede versenkte Kugel zählt einen Punkt, ein Durchgang hat 10 Versuche.</li>
+        <li><b>Stufe 1</b> erlaubt 2 Fehler je Versuch, <b>Stufe 2</b> einen, <b>Stufe 3</b> keinen. Weiter geht es dort, wo die Weiße liegt; nach einem Foul mit gefallener Weißer mit Ball in Hand.</li>
+        <li><b>Stufe 4 und 5</b> – 14.1 ohne Fehler, eine Serie bis 20 bzw. 30, Beginn mit Ball in Hand im Kopffeld. Hier tippst du an, wie viele Kugeln du <b>versenkt</b> hast.</li>
+        <li><b>Aufstieg</b>, wenn das Ziel der Stufe zweimal erreicht ist (120, 120, 120, 170, 280). <b>Abstieg</b> nur, wenn der erste Durchgang danach unter dem Mindestwert bleibt (Stufe 2 bis 5: 80, 70, 130, 180).</li>
+      </ul>
+      <h3>Progressive X-Ball</h3>
+      <ul>
+        <li>Gespielt wird mit 2 bis 15 Kugeln, bis 9 Kugeln von der 9 rückwärts gezählt (3-Ball: 7, 8 und 9). Nach dem Anstoß Ball in Hand auf dem ganzen Tisch, immer die niedrigste Kugel zuerst, ohne Ansage.</li>
+        <li>Alles in einer Aufnahme versenkt (oder die höchste Kugel per Kombination): <b>+1</b>. Sonst <b>−1</b>.</li>
+        <li>Bei <b>+5</b> kommt eine Kugel dazu, bei <b>−5</b> fällt eine weg.</li>
+        <li>Beim Anstoß gefallene Kugeln bleiben unten, nur die höchste kommt bei weniger als 9 Kugeln zurück. Fällt die Weiße oder verlässt eine Kugel den Tisch, wird der Anstoß wiederholt.</li>
+        <li><b>Unterbrechen</b> speichert den Stand, beim nächsten Mal geht es damit weiter, auch an einem anderen Tablet. Für Gäste geht er verloren.</li>
+      </ul>
       <h3>Bedienung</h3>
       <ul>
+        <li><b>Stufe</b> und <b>Kugelzahl</b> lassen sich vor der ersten Eingabe ändern. Vorgewählt ist dein letzter Stand.</li>
         <li>Nach jeder Aufnahme die Zahl antippen, <b>wie viele Kugeln noch auf dem Tisch liegen</b> – wie bei 14.1 endlos. Beispiel: von 10 Kugeln sind 3 gefallen, also die <b>7</b>.</li>
-        <li>Die violette <b>0</b> heißt: alles abgeräumt (Strike oder Spare). Die Taste mit <b>Fehler</b> heißt: keine Kugel gefallen.</li>
+        <li>Die violette <b>0</b> heißt: alles abgeräumt (beim Bowlliard Strike oder Spare). Die Taste mit <b>Fehler</b> heißt: keine Kugel gefallen.</li>
         <li>Die <b>rote Leiste</b> oben heißt: Ein Turnier oder Liga-Spieltag läuft, der Tisch wird vielleicht gebraucht. <b>Training beenden</b> meldet dich ab und führt zurück zu den Kacheln.</li>
-        <li><b>Rückgängig</b> nimmt die letzte Aufnahme zurück, auch nach dem letzten Frame, solange nicht gespeichert ist.</li>
+        <li><b>Rückgängig</b> nimmt die letzte Eingabe zurück, auch am Ende, solange nicht gespeichert ist.</li>
         <li>Ist die Verbindung beim Speichern weg, schickt das Tablet das Ergebnis nach, sobald sie wieder da ist (bis zu 4 Stunden).</li>
       </ul>
     </div>
