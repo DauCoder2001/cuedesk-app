@@ -81,6 +81,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 #stufen { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1vmin; font-size: 2.6vmin; }
 #stufen button { font-size: 2.6vmin; font-weight: bold; padding: .9vmin 1.7vmin; background: #fff; border: 1px solid #999; }
 #stufen button[aria-pressed=true] { background: #534ab7; color: #fff; }
+#stufen .gruppe { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1vmin; margin: 0 1vmin; }
 #spieler { display: flex; align-items: center; }
 .feld { flex: 1 1 0; min-width: 0; text-align: center; font-weight: bold; border-radius: 1.5vmin; padding: .4vmin 1.5vmin 2vmin; color: red; }
 .feld.aktiv { background: rgba(0, 255, 0, .30); }
@@ -90,6 +91,8 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 .spname { min-width: 0; font-size: 8vmin; height: 9.6vmin; line-height: 9.6vmin; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .info { font-size: 2.4vmin; line-height: 1.35; min-height: 3.3vmin; color: #333; }
 .punkte { font-size: 17vmin; line-height: .9; font-variant-numeric: tabular-nums; }
+/* Vor dem Start steht hier nur die 0: kleiner, damit die Zeile mit den Schaltern Platz hat */
+.vorher .punkte { font-size: 10vmin; }
 .zweit .spname { font-size: 10vmin; height: 12vmin; line-height: 12vmin; }
 .zweit .punkte { font-size: 28vmin; line-height: .86; }
 #gegen { flex: none; font-size: 12vmin; font-weight: bold; padding: 0 3vmin; color: #000; }
@@ -99,6 +102,9 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 #bogen td, #zeile td { border: 1px solid #999; padding: 0; font-size: 3.4vmin; height: 5.6vmin; white-space: nowrap; }
 #bogen .wuerfe td, #zeile td { font-weight: bold; }
 #bogen .summen td { font-weight: normal; }
+#bogen .foul { color: #b00020; }
+/* Satz bis 10: 21 Felder */
+#zeile.eng td { font-size: 2.7vmin; }
 #bogen .dran, #zeile .dran { background: #c4f0ae; }
 #ansage { font-size: 3vmin; font-weight: bold; text-align: center; color: #a00000; min-height: 4vmin; }
 #tasten { display: flex; justify-content: center; align-items: center; gap: .8vmin; padding: .8vmin 0 3.4vmin; --bs: min(9vmin, calc((100vw - 8vmin) / 16 - .9vmin)); }
@@ -187,6 +193,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 #aktionen button { font-size: 3vmin; font-weight: bold; color: #fff; padding: 1.3vmin 2.2vmin; }
 .act-miss   { background: #1f3b73; }
 .act-foul   { background: #b00020; }
+#aktionen button[aria-pressed=true] { box-shadow: 0 0 0 .7vmin #ffd400; }
 .act-safety { background: #2e7d32; }
 /* Legende am unteren Rand, mit Abstand zu den Knoepfen */
 #legende { font-size: 2.2vmin; color: #444; text-align: center; margin: auto 0 0; padding-top: 2.4vmin; }
@@ -205,13 +212,13 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
 #help-body ul { margin: 4px 0; padding-left: 20px; }
 #help-body li { margin: 3px 0; }
 </style>
-  <script type="module" crossorigin src="/assets/training-BjD3TCIk.js"></script>
+  <script type="module" crossorigin src="/assets/training-kzPaWJ79.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/fullscreen-BpVoAGFq.js">
   <link rel="modulepreload" crossorigin href="/assets/endplaetze-uyT1TDFg.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-DmwNwf8f.js">
   <link rel="modulepreload" crossorigin href="/assets/wake-lock-chxRd0fV.js">
-  <link rel="modulepreload" crossorigin href="/assets/training-regeln-C7J3Knw-.js">
+  <link rel="modulepreload" crossorigin href="/assets/training-regeln-BsScPRio.js">
 </head>
 <body>
 
@@ -378,6 +385,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
         <li><b>/ (Spare)</b> – der Rest in der zweiten Aufnahme: 10 Punkte und dazu die nächste Aufnahme.</li>
         <li><b>10. Frame</b> – nach einem Strike gibt es zwei Zusatz-Aufnahmen, nach einem Spare eine.</li>
         <li>Die Summe unter einem Frame erscheint erst, wenn der Bonus feststeht.</li>
+        <li><b>Foul-Strafpunkte</b> – vor dem ersten Frame auf <b>An</b> stellen. Dann kostet jedes Foul am Ende einen Punkt, Strikes, Spares und Frame-Summen bleiben. Beim Foul zuerst <b>Foul −1</b> antippen, dann die Kugel für den Rest auf dem Tisch. Eine beim Foul gefallene Kugel kommt vorher zurück. Unter 0 fällt das Ergebnis nicht.</li>
       </ul>
       <h3>Equal Offense</h3>
       <ul>
@@ -390,7 +398,7 @@ h1 { font-size: 5vmin; margin: 0; color: #1f3b73; text-align: center; }
       <ul>
         <li>Gespielt wird mit 2 bis 15 Kugeln, bis 9 Kugeln von der 9 rückwärts gezählt (3-Ball: 7, 8 und 9). Nach dem Anstoß Ball in Hand auf dem ganzen Tisch, immer die niedrigste Kugel zuerst, ohne Ansage.</li>
         <li>Alles in einer Aufnahme versenkt (oder die höchste Kugel per Kombination): <b>+1</b>. Sonst <b>−1</b>.</li>
-        <li>Bei <b>+5</b> kommt eine Kugel dazu, bei <b>−5</b> fällt eine weg.</li>
+        <li>Bei <b>+5</b> kommt eine Kugel dazu, bei <b>−5</b> fällt eine weg. Vor dem ersten Rack kannst du <b>Satz bis ±10</b> wählen, dann braucht es dafür 10 Racks Unterschied. Eine andere Satzlänge beginnt bei 0.</li>
         <li>Beim Anstoß gefallene Kugeln bleiben unten, nur die höchste kommt bei weniger als 9 Kugeln zurück. Fällt die Weiße oder verlässt eine Kugel den Tisch, wird der Anstoß wiederholt.</li>
         <li><b>Unterbrechen</b> speichert den Stand, beim nächsten Mal geht es damit weiter, auch an einem anderen Tablet. Für Gäste geht er verloren.</li>
       </ul>
